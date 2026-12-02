@@ -1051,6 +1051,40 @@ em { font-style: italic; color: var(--gold-light); }
 .tl-item.expanded .tl-animal-caption { display: block; }
 
 /* ══════════════════════════════════════════
+   MOMENT (/moment)
+══════════════════════════════════════════ */
+.l-moment {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.moment-section { padding: 3rem 1.5rem; }
+.moment-section + .moment-section { border-top: 1px solid var(--border); }
+.moment-action {
+  margin-top: 1.8rem;
+}
+.moment-address {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.moment-address strong { color: var(--cream); font-weight: 500; }
+.moment-checklist,
+.moment-steps {
+  color: var(--cream-dim);
+  padding-left: 1.4rem;
+}
+.moment-checklist li,
+.moment-steps li { margin-bottom: 0.8rem; padding-left: 0.3rem; }
+.moment-checklist strong { color: var(--cream); font-weight: 500; }
+.moment-checklist li::marker,
+.moment-steps li::marker { color: var(--gold); }
+.moment-note {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ══════════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════════ */
 @media (max-width: 900px) {
