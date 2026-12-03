@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-labelledby="t d">
   <title id="t">The Flomads Dispatch</title>
   <desc id="d">Masthead for The Flomads Dispatch, the newsletter from the Flomads: noMADS going with the FLOw.</desc>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
   <defs>
     <radialGradient id="bg" cx="30%" cy="60%" r="85%">
       <stop offset="0" stop-color="#1e3f63"/>
