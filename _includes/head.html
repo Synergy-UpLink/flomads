@@ -13,6 +13,9 @@
 {% if page.layout == 'post' or page.layout == 'collection' %}
 <link rel="stylesheet" href="{{ '/assets/css/blog-articles.css' | relative_url }}?v={{ site.time }}" />
 {% endif %}
+{% for sheet in page.stylesheets %}
+<link rel="stylesheet" href="{{ '/assets/css/' | append: sheet | append: '.css' | relative_url }}?v={{ site.time }}" />
+{% endfor %}
 
 <!-- Favicons -->
 <link rel="icon" type="image/png" href="{{ '/favicon-96x96.png' | relative_url }}" sizes="96x96" />
