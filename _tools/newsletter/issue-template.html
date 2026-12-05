@@ -3,23 +3,26 @@
   THE FLOMADS DISPATCH - issue template / letterhead
 
   Not deployed (underscore directory). Email-safe: table layout, inline styles,
-  600px column, Georgia / Arial fallbacks (web fonts are a bonus in clients that
-  load them, never a requirement).
+  640px column, Georgia / Arial fallbacks (web fonts are a bonus in clients that
+  load them, never a requirement). The decorative title art is two hosted images
+  (source: art-source.html in this folder); everything else is live text.
 
   Placeholders (find and replace before sending):
     [[PREHEADER]]   inbox preview text, ~90 characters
     [[ISSUE_NO]]    e.g. 01
     [[MONTH_YEAR]]  e.g. December 2026
-    [[DATELINE]]    e.g. Filed from Hanoi, Vietnam
-    [[GREETING]]    opening salutation, e.g. "friends and fellow wanderers"
+    [[LOCATION]]    e.g. Hanoi, Vietnam
+    [[GREETING]]    opening salutation, e.g. "friends"
     [[YEAR]]        footer copyright year
 
-  The masthead is a hosted image, so the file must be on the live site before
-  the issue goes out: /assets/images/newsletter/dispatch-masthead.png
-  Source art: dispatch-masthead.svg (same folder, text already outlined).
+  The images load from the live site, so they must be deployed before an issue
+  goes out:
+    /assets/images/newsletter/dispatch-masthead.png
+    /assets/images/newsletter/dispatch-footer-mark.png
 
-  Content blocks: copy a "SECTION" row, change the label / heading / copy.
-  Delete any section an issue doesn't need.
+  Content blocks: copy an "ITEM" row, change the kicker / title / teaser / link.
+  Kickers used so far: From the Blog, Article, Pictures. Others that fit:
+  Where We Are, On the Site, Media, Photo Project, Rant, Odds & Ends.
 -->
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
 <head>
@@ -29,197 +32,150 @@
   <meta name="color-scheme" content="light dark">
   <meta name="supported-color-schemes" content="light dark">
   <title>The Flomads Dispatch - Issue [[ISSUE_NO]]</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
   <style>
     body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
     table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
     img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
     body { margin: 0 !important; padding: 0 !important; width: 100% !important; }
-    a { color: #8a5f0f; }
+    a { color: #e8b84b; }
 
-    @media screen and (max-width: 620px) {
-      .dispatch-wrap  { width: 100% !important; }
-      .dispatch-pad   { padding-left: 22px !important; padding-right: 22px !important; }
-      .dispatch-cell  { display: block !important; width: 100% !important; text-align: center !important; }
-      .dispatch-h2    { font-size: 22px !important; }
-    }
-
-    /* Clients that honour dark mode (Apple Mail, iOS Mail): keep the paper feel, flip it to navy. */
-    @media (prefers-color-scheme: dark) {
-      .dispatch-paper { background-color: #152d4a !important; }
-      .dispatch-ink   { color: #f5ead8 !important; }
-      .dispatch-soft  { color: #d4c4a8 !important; }
-      .dispatch-label { color: #e8b84b !important; }
-      .dispatch-link  { color: #e8b84b !important; }
-      .dispatch-rule  { border-color: rgba(201,146,42,0.35) !important; }
+    @media screen and (max-width: 660px) {
+      .dispatch-wrap { width: 100% !important; }
+      .dispatch-pad  { padding-left: 22px !important; padding-right: 22px !important; }
+      .dispatch-cell { display: block !important; width: 100% !important; text-align: center !important; padding: 2px 0 !important; }
     }
   </style>
 </head>
-<body style="margin:0;padding:0;background-color:#0d1f35;">
+<body style="margin:0;padding:0;background-color:#0a1727;">
 
   <!-- Preheader (inbox preview text, hidden in the body) -->
   <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">
     [[PREHEADER]]&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;
   </div>
 
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0d1f35" style="background-color:#0d1f35;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0a1727" style="background-color:#0a1727;">
     <tr>
-      <td align="center" style="padding:24px 12px;">
+      <td align="center" style="padding:20px 10px 28px 10px;">
 
-        <table role="presentation" class="dispatch-wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+        <table role="presentation" class="dispatch-wrap" width="640" cellpadding="0" cellspacing="0" border="0" bgcolor="#0d1f35" style="width:640px;max-width:640px;background-color:#0d1f35;border:1px solid #2a3a42;">
 
           <!-- ===== LETTERHEAD: MASTHEAD ===== -->
           <tr>
-            <td align="center" bgcolor="#0d1f35" style="background-color:#0d1f35;line-height:0;font-size:0;">
+            <td align="center" bgcolor="#0d1f35" style="background-color:#0d1f35;border-bottom:3px double #c9922a;line-height:0;font-size:0;">
               <a href="https://flomads.com/newsletter/" style="text-decoration:none;">
-                <img src="http://localhost:4000/assets/images/newsletter/dispatch-masthead.png"
-                     width="600" height="220" alt="The Flomads Dispatch - noMADS going with the FLOw"
-                     style="display:block;width:100%;max-width:600px;height:auto;border:0;">
+                <img src="https://flomads.com/assets/images/newsletter/dispatch-masthead.png"
+                     width="640" height="330" alt="The Flomads Dispatch - a monthly letter from the open road. noMADS going with the FLOw."
+                     style="display:block;width:100%;max-width:640px;height:auto;border:0;">
               </a>
             </td>
           </tr>
 
-          <!-- ===== LETTERHEAD: DATELINE ===== -->
+          <!-- ===== LETTERHEAD: ISSUE / DATE / CURRENTLY IN ===== -->
           <tr>
-            <td bgcolor="#152d4a" style="background-color:#152d4a;border-top:1px solid #c9922a;border-bottom:1px solid #c9922a;padding:11px 28px;" class="dispatch-pad">
+            <td class="dispatch-pad" bgcolor="#152d4a" style="background-color:#152d4a;border-bottom:1px solid #424642;padding:11px 24px;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td class="dispatch-cell" align="left" style="font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;letter-spacing:1.6px;text-transform:uppercase;color:#e8b84b;">
-                    Issue N&ordm; [[ISSUE_NO]] &nbsp;&middot;&nbsp; [[MONTH_YEAR]]
+                  <td class="dispatch-cell" align="left" width="33%" style="font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:11.5px;line-height:18px;letter-spacing:1.4px;text-transform:uppercase;color:#d4c4a8;">
+                    Issue <strong style="color:#e8b84b;font-weight:500;">No. [[ISSUE_NO]]</strong>
                   </td>
-                  <td class="dispatch-cell" align="right" style="font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;letter-spacing:1.6px;text-transform:uppercase;color:#d4c4a8;">
-                    [[DATELINE]]
+                  <td class="dispatch-cell" align="center" width="34%" style="font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:11.5px;line-height:18px;letter-spacing:1.4px;text-transform:uppercase;color:#e8b84b;font-weight:500;">
+                    [[MONTH_YEAR]]
+                  </td>
+                  <td class="dispatch-cell" align="right" width="33%" style="font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:11.5px;line-height:18px;letter-spacing:1.4px;text-transform:uppercase;color:#d4c4a8;">
+                    Currently in <strong style="color:#e8b84b;font-weight:500;">[[LOCATION]]</strong>
                   </td>
                 </tr>
               </table>
             </td>
           </tr>
 
-          <!-- ===== PAPER ===== -->
+          <!-- ===== BODY ===== -->
           <tr>
-            <td class="dispatch-paper dispatch-pad" bgcolor="#f5ead8" style="background-color:#f5ead8;padding:36px 40px 12px 40px;">
+            <td class="dispatch-pad" bgcolor="#0d1f35" style="background-color:#0d1f35;padding:32px 32px 12px 32px;">
 
               <!-- Opening note -->
-              <p class="dispatch-ink" style="margin:0 0 16px 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:20px;line-height:30px;color:#0d1f35;">
-                Ahoy, [[GREETING]].
+              <p style="margin:0 0 10px 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:24px;line-height:32px;font-weight:700;color:#f5ead8;">
+                Ahoy!,
               </p>
-              <p class="dispatch-soft" style="margin:0 0 28px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:16px;line-height:27px;color:#3a4a5e;">
-                [A few sentences to open the issue: the mood of the month, the one thing worth knowing first.]
+              <p style="margin:0 0 16px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:16px;line-height:27px;color:#d4c4a8;">
+                [Your opening note goes here: where we are, what we ate, what Henry has opinions about. Keep it short and a little salty.]
+                This is the Flomads Dispatch, our monthly-ish newsletter that gives you a bit more insight into our lives than lives on our <a href="https://flomads.com" target="_blank">website</a>. Below you will find new content on our site in case you haven't checked it, new projects we're doing, places we've been that never made it to our <a href="https://flomads.com/now" target="_blank">now page</a>, extra photos, podcast episodes (maybe), videos (maybe), and other things that don't necessarily belong on the site in its current implementation. Enjoy, feel free to forward or share with people you actually know (don't put it on social media, please), and have a great time reading it.
               </p>
 
-              <!-- In this issue -->
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 8px 0;">
+              <!-- Ornament -->
+              <p align="center" style="margin:14px 0;font-family:Georgia,serif;font-size:13px;line-height:20px;letter-spacing:10px;color:#c9922a;">&#10022; &#10022; &#10022;</p>
+
+              <!-- ===== ITEM ===== -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td class="dispatch-rule" style="border-top:1px solid #c9922a;border-bottom:1px solid #c9922a;padding:14px 0;">
-                    <p class="dispatch-label" style="margin:0 0 6px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;letter-spacing:2px;text-transform:uppercase;font-weight:500;color:#8a5f0f;">In this issue</p>
-                    <p class="dispatch-soft" style="margin:0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:14px;line-height:24px;color:#3a4a5e;">
-                      <span style="white-space:nowrap;">Where we are</span> &nbsp;&#10022;&nbsp; <span style="white-space:nowrap;">What's new on the site</span> &nbsp;&#10022;&nbsp; <span style="white-space:nowrap;">Media</span> &nbsp;&#10022;&nbsp; <span style="white-space:nowrap;">Photo projects</span> &nbsp;&#10022;&nbsp; <span style="white-space:nowrap;">Rants</span> &nbsp;&#10022;&nbsp; <span style="white-space:nowrap;">Odds &amp; ends</span>
-                    </p>
+                  <td style="padding:16px 0;">
+                    <p style="margin:0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;letter-spacing:2px;text-transform:uppercase;font-weight:500;color:#c9922a;">From the Blog</p>
+                    <h3 style="margin:3px 0 4px 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:21px;line-height:28px;font-weight:700;"><a href="https://flomads.com/blog/" style="color:#f5ead8;text-decoration:none;">Post title goes here</a></h3>
+                    <p style="margin:0 0 6px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:#d4c4a8;">One-line teaser about the place, the walk, the find.</p>
+                    <a href="https://flomads.com/blog/" style="font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:1px;color:#e8b84b;text-decoration:none;">Read the post &rarr;</a>
                   </td>
                 </tr>
               </table>
 
-              <!-- ===== SECTION: WHERE WE ARE ===== -->
+              <!-- ===== ITEM ===== -->
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td style="padding:28px 0 8px 0;">
-                    <p class="dispatch-label" style="margin:0 0 6px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;letter-spacing:2px;text-transform:uppercase;font-weight:500;color:#8a5f0f;">Where we are</p>
-                    <h2 class="dispatch-h2 dispatch-ink" style="margin:0 0 10px 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:26px;line-height:33px;font-weight:700;color:#0d1f35;">[Heading about the current port]</h2>
-                    <p class="dispatch-soft" style="margin:0 0 14px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:16px;line-height:27px;color:#3a4a5e;">
-                      [Where we are, where we've been, and where the next sit or stay might take us.]
-                    </p>
-                    <a class="dispatch-link" href="https://flomads.com/now/" style="font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:15px;font-weight:500;color:#8a5f0f;text-decoration:underline;">See the Now page &rarr;</a>
+                  <td style="padding:16px 0;border-top:1px solid #34414a;">
+                    <p style="margin:0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;letter-spacing:2px;text-transform:uppercase;font-weight:500;color:#c9922a;">Article</p>
+                    <h3 style="margin:3px 0 4px 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:21px;line-height:28px;font-weight:700;"><a href="https://flomads.com/articles/" style="color:#f5ead8;text-decoration:none;">Article title goes here</a></h3>
+                    <p style="margin:0 0 6px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:#d4c4a8;">One-line teaser about what you will learn or laugh at.</p>
+                    <a href="https://flomads.com/articles/" style="font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:1px;color:#e8b84b;text-decoration:none;">Read the article &rarr;</a>
                   </td>
                 </tr>
               </table>
 
-              <!-- Divider -->
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr><td align="center" style="padding:20px 0 4px 0;font-family:Georgia,serif;font-size:16px;line-height:20px;color:#c9922a;letter-spacing:10px;">&#10022; &#10022; &#10022;</td></tr>
-              </table>
-
-              <!-- ===== SECTION: WHAT'S NEW ON THE SITE ===== -->
+              <!-- ===== ITEM ===== -->
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                  <td style="padding:20px 0 8px 0;">
-                    <p class="dispatch-label" style="margin:0 0 6px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;letter-spacing:2px;text-transform:uppercase;font-weight:500;color:#8a5f0f;">What's new on the site</p>
-                    <h2 class="dispatch-h2 dispatch-ink" style="margin:0 0 10px 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:26px;line-height:33px;font-weight:700;color:#0d1f35;">[Heading]</h2>
-                    <p class="dispatch-soft" style="margin:0 0 14px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:16px;line-height:27px;color:#3a4a5e;">
-                      [New posts, new pages, things we fixed or finally finished.]
-                    </p>
-                    <a class="dispatch-link" href="https://flomads.com/blog/" style="font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:15px;font-weight:500;color:#8a5f0f;text-decoration:underline;">Read the blog &rarr;</a>
+                  <td style="padding:16px 0;border-top:1px solid #34414a;">
+                    <p style="margin:0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;letter-spacing:2px;text-transform:uppercase;font-weight:500;color:#c9922a;">Pictures</p>
+                    <h3 style="margin:3px 0 4px 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:21px;line-height:28px;font-weight:700;"><a href="https://flomads.com/now/" style="color:#f5ead8;text-decoration:none;">Photo set or gallery title</a></h3>
+                    <p style="margin:0 0 6px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:#d4c4a8;">A caption about the light, the street, the moment.</p>
+                    <a href="https://flomads.com/now/" style="font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:1px;color:#e8b84b;text-decoration:none;">See the photos &rarr;</a>
                   </td>
                 </tr>
               </table>
 
-              <!-- Divider -->
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr><td align="center" style="padding:20px 0 4px 0;font-family:Georgia,serif;font-size:16px;line-height:20px;color:#c9922a;letter-spacing:10px;">&#10022; &#10022; &#10022;</td></tr>
-              </table>
+              <!-- Ornament -->
+              <p align="center" style="margin:14px 0 22px 0;font-family:Georgia,serif;font-size:13px;line-height:20px;letter-spacing:10px;color:#c9922a;">&#10022; &#10022; &#10022;</p>
 
-              <!-- ===== SECTION: BUTTON EXAMPLE (media) ===== -->
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td style="padding:20px 0 8px 0;">
-                    <p class="dispatch-label" style="margin:0 0 6px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;letter-spacing:2px;text-transform:uppercase;font-weight:500;color:#8a5f0f;">Media</p>
-                    <h2 class="dispatch-h2 dispatch-ink" style="margin:0 0 10px 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:26px;line-height:33px;font-weight:700;color:#0d1f35;">[Title of the new thing]</h2>
-                    <p class="dispatch-soft" style="margin:0 0 18px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:16px;line-height:27px;color:#3a4a5e;">
-                      [One or two lines on what it is and why you'd want it.]
-                    </p>
-                    <!-- Bulletproof button -->
-                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                      <tr>
-                        <td align="center" bgcolor="#c9922a" style="background-color:#c9922a;border-radius:6px;">
-                          <a href="https://flomads.com/" style="display:inline-block;padding:13px 28px;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:14px;line-height:18px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:#0d1f35;text-decoration:none;">Take a look &rarr;</a>
-                        </td>
-                      </tr>
-                    </table>
-                  </td>
-                </tr>
-              </table>
-
-              <!-- Further sections (Photo projects, Rants, Odds & ends): copy a SECTION block above. -->
-
-              <!-- ===== SIGN-OFF ===== -->
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                <tr>
-                  <td class="dispatch-rule" style="padding:28px 0 28px 0;border-top:1px solid #c9922a;">
-                    <p class="dispatch-ink" style="margin:0 0 4px 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:19px;line-height:28px;color:#0d1f35;">Fair winds,</p>
-                    <p class="dispatch-soft" style="margin:0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:15px;line-height:24px;color:#3a4a5e;">Jordan, The Admiral &amp; Henry S. Pricklesworth III</p>
-                  </td>
-                </tr>
-              </table>
+              <!-- Sign-off -->
+              <p style="margin:0 0 28px 0;font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-style:italic;font-size:17px;line-height:27px;color:#f5ead8;">
+                Fair winds, following seas, and good weather&nbsp;&ndash;<br>The Flomads
+              </p>
 
             </td>
           </tr>
 
           <!-- ===== LETTERHEAD: FOOTER ===== -->
           <tr>
-            <td align="center" bgcolor="#0d1f35" class="dispatch-pad" style="background-color:#0d1f35;border-top:2px solid #c9922a;padding:26px 40px 8px 40px;">
-              <p style="margin:0 0 6px 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:16px;line-height:24px;color:#d4c4a8;">
-                no<strong style="color:#e8b84b;">MADS</strong> going with the <strong style="color:#e8b84b;">FLO</strong>w
-              </p>
-              <p style="margin:0 0 14px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:12px;line-height:20px;letter-spacing:1.4px;text-transform:uppercase;color:#a89b85;">
+            <td class="dispatch-pad" align="center" bgcolor="#152d4a" style="background-color:#152d4a;border-top:3px double #c9922a;padding:22px 24px 6px 24px;">
+              <a href="https://flomads.com/" style="text-decoration:none;">
+                <img src="https://flomads.com/assets/images/newsletter/dispatch-footer-mark.png"
+                     width="320" height="95" alt="The Flomads Dispatch - noMADS going with the FLOw"
+                     style="display:block;margin:0 auto;width:320px;max-width:100%;height:auto;border:0;">
+              </a>
+              <p style="margin:12px 0 0 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:12.5px;line-height:20px;letter-spacing:1.3px;text-transform:uppercase;color:#a89b85;">
                 <a href="https://flomads.com/" style="color:#e8b84b;text-decoration:none;">Home</a>
-                &nbsp;&middot;&nbsp;
-                <a href="https://flomads.com/blog/" style="color:#e8b84b;text-decoration:none;">Blog</a>
                 &nbsp;&middot;&nbsp;
                 <a href="https://flomads.com/now/" style="color:#e8b84b;text-decoration:none;">Now</a>
                 &nbsp;&middot;&nbsp;
-                <a href="https://flomads.com/about/" style="color:#e8b84b;text-decoration:none;">About</a>
+                <a href="https://flomads.com/blog/" style="color:#e8b84b;text-decoration:none;">Blog</a>
               </p>
             </td>
           </tr>
           <tr>
-            <td align="center" bgcolor="#0d1f35" class="dispatch-pad" style="background-color:#0d1f35;padding:0 40px 28px 40px;">
-              <p style="margin:0 0 6px 0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;color:#a89b85;">
-                You're getting this because you signed up for The Flomads Dispatch at flomads.com.
-                Not for you anymore? Just email
+            <td class="dispatch-pad" align="center" bgcolor="#152d4a" style="background-color:#152d4a;padding:10px 24px 24px 24px;">
+              <p style="margin:0;padding-top:12px;border-top:1px solid #26384c;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:11.5px;line-height:19px;color:#a89b85;">
+                You are getting this because you asked for it. To unsubscribe, just email
                 <a href="mailto:newsletter@flomads.com?subject=Unsubscribe" style="color:#e8b84b;text-decoration:underline;">newsletter@flomads.com</a>
-                and we'll take you off the manifest.
-              </p>
-              <p style="margin:0;font-family:'DM Sans',Arial,Helvetica,sans-serif;font-size:12px;line-height:19px;color:#a89b85;">
-                &copy; [[YEAR]] The Flomads &middot; flomads.com
+                &middot; &copy; [[YEAR]] flomads.com
                 <!-- Postal address line goes here if the sending service or local law requires one. -->
               </p>
             </td>
