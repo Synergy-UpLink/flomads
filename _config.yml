@@ -51,6 +51,7 @@ exclude:
   - README.md
   - .gitignore
   - node_modules/
+  - _tools/
 
 # Plugins (safe for GitHub Pages)
 plugins:

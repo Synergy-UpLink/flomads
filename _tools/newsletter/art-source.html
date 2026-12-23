@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  THE FLOMADS DISPATCH - artwork source
+
+  Not deployed (underscore directory). This is the source for the two images
+  the email template loads from the live site:
+
+    #masthead    ->  assets/images/newsletter/dispatch-masthead.png    (640 x auto, shot at 2x)
+    #footer-mark ->  assets/images/newsletter/dispatch-footer-mark.png (320 wide, shot at 2x, transparent)
+
+  Regenerate by screenshotting each element at device scale factor 2 in a
+  browser that has Cinzel Decorative, Playfair Display and DM Sans available
+  (the Google Fonts link below is enough when online). For the footer mark,
+  hide the background (e.g. Playwright's omit_background) so it stays transparent.
+  Text in the email itself (issue bar, body, footer links) is live HTML in
+  issue-template.html; only the decorative title art lives in these images.
+-->
+<html lang="en"><head>
+<meta charset="UTF-8">
+<title>Dispatch artwork source</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1f35;--navy-mid:#152d4a;--cream:#f5ead8;--cream-dim:#d4c4a8;--gold:#c9922a;--gold-light:#e8b84b;
+--fd:'Playfair Display',Georgia,serif;--fc:'Cinzel Decorative',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a1727;padding:24px;display:flex;flex-direction:column;gap:24px;align-items:flex-start;font-family:var(--fb)}
+
+#masthead{position:relative;width:640px;text-align:center;padding:2.2rem 1.25rem 1.7rem;
+  background:radial-gradient(ellipse at 20% 40%,var(--navy-mid) 0%,var(--navy) 65%)}
+#masthead:before{content:"";position:absolute;inset:0;opacity:.8;
+  background-image:radial-gradient(1px 1px at 8% 20%,#fff9 0,transparent 100%),radial-gradient(1px 1px at 22% 70%,#fff6 0,transparent 100%),radial-gradient(1px 1px at 40% 15%,#fff8 0,transparent 100%),radial-gradient(1px 1px at 63% 75%,#fff5 0,transparent 100%),radial-gradient(1px 1px at 80% 25%,#fff9 0,transparent 100%),radial-gradient(1px 1px at 93% 65%,#fff7 0,transparent 100%)}
+#masthead>*{position:relative}
+.henry{width:84px;height:84px;border-radius:50%;border:2.5px solid var(--gold);background:#fff;object-fit:cover;margin:0 auto .9rem;display:block}
+.anchor{font-family:'DejaVu Sans','Segoe UI Symbol',sans-serif}
+.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500}
+h1{font-family:var(--fc);font-weight:700;color:var(--gold-light);font-size:2.7rem;letter-spacing:.06em;line-height:1.15;margin:.35rem 0 .3rem}
+h1 small{display:block;font-family:var(--fd);font-style:italic;font-weight:400;color:var(--cream);font-size:.42em;letter-spacing:.04em;margin-top:.2rem}
+.tag{font-family:var(--fd);font-style:italic;color:var(--cream-dim);font-size:.95rem}
+.tag em{font-style:normal;font-weight:700;color:var(--gold-light)}
+
+#footer-mark{width:320px;text-align:center;padding:.4rem 0}
+#footer-mark img{width:36px;height:36px;border-radius:50%;border:2px solid var(--gold);background:#fff;object-fit:cover;margin:0 auto .4rem;display:block}
+#footer-mark .t{font-family:var(--fc);color:var(--gold-light);font-size:.95rem;letter-spacing:.1em;line-height:1.3}
+#footer-mark .s{font-family:var(--fd);font-style:italic;font-size:.8rem;color:var(--cream-dim);margin-top:.15rem}
+#footer-mark .s em{font-style:normal;font-weight:700;color:var(--gold-light)}
+</style></head><body>
+
+<header id="masthead">
+  <img class="henry" alt="Henry S. Pricklesworth III" src="../../assets/images/henry.png">
+  <p class="eyebrow"><span class="anchor">⚓&#xFE0E;</span> est. 2009 · dispatches from the road</p>
+  <h1>The Flomads<br>Dispatch<small>a monthly letter from the open road</small></h1>
+  <p class="tag">no<em>MADS</em> going with the <em>FLO</em>w</p>
+</header>
+
+<div id="footer-mark">
+  <img alt="" src="../../assets/images/henry.png">
+  <p class="t">The Flomads Dispatch</p>
+  <p class="s">no<em>MADS</em> going with the <em>FLO</em>w</p>
+</div>
+
+</body></html>
